@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>簡易メモ帳</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; background: #f4f7f6; }
+        .card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 500px; }
+        input[type="text"] { width: 70%; padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 10px 20px; font-size: 16px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .result { margin-top: 20px; padding: 15px; background: #e9ecef; border-radius: 4px; border-left: 5px solid #28a745; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>📝 爆速メモ帳 (Spring Boot版)</h2>
+
+    <form action="/save" method="post">
+        <input type="text" name="text" placeholder="ここに文字を入力..." required>
+        <button type="submit">保存する</button>
+    </form>
+
+    <div class="result">
+        <h4>📊 DBからの最新データ：</h4>
+        <p th:text="${latestText}">ここに最新データが入る</p>
+    </div>
+</div>
+
+</body>
+</html>
