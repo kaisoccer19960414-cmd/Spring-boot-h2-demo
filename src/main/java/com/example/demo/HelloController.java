@@ -1,13 +1,13 @@
 package com.example.demo;
 
-import org.springframework.stereotype.Controller; // 💡 RestControllerから「Controller」に変更！
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.PostMapping; // 💡 これが必要！
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model; // Modelのインポート
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping; // PostMappingのインポート
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-@Controller // 画面（HTML）を返すためのアノテーション
+@Controller
 public class HelloController {
 
     private final MemoMapper memoMapper;
@@ -16,26 +16,25 @@ public class HelloController {
         this.memoMapper = memoMapper;
     }
 
+    // 1画面で最新データを渡すトップ画面
     @GetMapping("/")
     public String index(Model model) {
-        // 1. DBから最新の文字を引っ張ってくる
         String latestText = memoMapper.findLatest();
         if (latestText == null) {
             latestText = "まだデータはないで";
         }
-
-        // 2. HTML（Thymeleaf）に「latestText」という名前でデータを送り届ける
         model.addAttribute("latestText", latestText);
-
-        return "index"; // templates/index.html を開く
+        return "index";
     }
 
+    // 安全なPOST送信で保存
     @PostMapping("/save")
     public String save(@RequestParam("text") String text) {
         memoMapper.insert(text);
-        return "redirect:/"; // 保存したら、データの入ったトップ画面に引き戻す
+        return "redirect:/";
     }
 
+    // 実験用の部屋（残しておいてOK）
     @GetMapping("/show")
     @ResponseBody
     public String show() {
